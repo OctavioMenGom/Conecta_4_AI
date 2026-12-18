@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta 4 · Monte Carlo AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="board-section">
+      <header class="game-header">
+        <h1>Conecta 4 · Monte Carlo AI</h1>
+        <div class="status-row">
+          <span id="status-dot" class="status-dot red"></span>
+          <span id="status-text" class="status-text">Turno: Rojo · Jugada #1</span>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="board-canvas" width="602" height="580" aria-label="Tablero de Conecta 4"></canvas>
+      </div>
+
+      <p class="shortcuts-hint">
+        Clic o teclas <code>1-7</code> / <code>←</code> <code>→</code> + <code>Enter</code> ·
+        <code>U</code> Deshacer · <code>M</code> Análisis · <code>R</code> Reiniciar
+      </p>
+    </section>
+
+    <aside class="console-panel" aria-label="Controles y telemetría">
+      <h2>Configuración</h2>
+
+      <div class="control-group">
+        <span class="control-label">Modo de juego</span>
+        <div class="btn-grid cols-3" id="mode-buttons">
+          <button type="button" class="btn active" data-mode="vs_ai">vs IA</button>
+          <button type="button" class="btn" data-mode="pvp">2 Jug.</button>
+          <button type="button" class="btn" data-mode="ai_vs_ai">IA vs IA</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Tu color (en modo vs IA)</span>
+        <div class="btn-grid cols-2" id="color-buttons">
+          <button type="button" class="btn active" data-color="1">Rojo (1°)</button>
+          <button type="button" class="btn" data-color="2">Amarillo (2°)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Fuerza de búsqueda MCTS</span>
+        <div class="btn-grid cols-2" id="diff-buttons">
+          <button type="button" class="btn" data-diff="Fácil">Fácil</button>
+          <button type="button" class="btn" data-diff="Normal">Normal</button>
+          <button type="button" class="btn active" data-diff="Difícil">Difícil</button>
+          <button type="button" class="btn" data-diff="Experto">Experto</button>
+        </div>
+      </div>
+
+      <button type="button" id="overlay-toggle" class="btn btn-full active">
+        Análisis MCTS: ON
+      </button>
+
+      <div class="telemetry-box">
+        <h3>Telemetría MCTS</h3>
+        <div class="telemetry-lines">
+          <div id="tel-sims">Simulaciones: —</div>
+          <div id="tel-time">Tiempo: —</div>
+          <div id="tel-best">Confianza estimada: —</div>
+          <div id="tel-note" class="muted">Esperando turno de la IA...</div>
+        </div>
+        <div class="confidence-track">
+          <div id="confidence-fill" class="confidence-fill"></div>
+        </div>
+      </div>
+
+      <div class="btn-grid cols-2 actions-row">
+        <button type="button" id="undo-btn" class="btn">Deshacer (U)</button>
+        <button type="button" id="reset-btn" class="btn active">Reiniciar (R)</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
